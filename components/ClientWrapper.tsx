@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import { LoyaltyProvider } from './loyalty';
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import IgnitionVeil from "@/components/ui/ignition-veil";
@@ -18,6 +19,7 @@ type Props = {
 export default function ClientWrapper({ children, header, footer, locations, whatsapp }: Props) {
     const pathname = usePathname();
     const isAdmin = pathname?.startsWith('/admin');
+    const LoyaltyProviderOrFragment = isAdmin ? React.Fragment : LoyaltyProvider;
     useEffect(() => {
         const observerOptions = {
             root: null,
@@ -75,7 +77,7 @@ export default function ClientWrapper({ children, header, footer, locations, wha
     }, []);
 
     return (
-        <>
+        <LoyaltyProviderOrFragment>
             {!isAdmin && <a href="#main-content" className="skip-link">Skip to main content</a>}
             {!isAdmin && <IgnitionVeil />}
             {!isAdmin && <Header content={header} whatsapp={whatsapp} />}
@@ -85,6 +87,6 @@ export default function ClientWrapper({ children, header, footer, locations, wha
                 <main id="main-content" className="page-transition">{children}</main>
             )}
             {!isAdmin && <Footer content={footer} locations={locations} whatsapp={whatsapp} />}
-        </>
+        </LoyaltyProviderOrFragment>
     );
 }

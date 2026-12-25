@@ -1,5 +1,6 @@
 "use client";
 
+import { LoyaltyLogin } from './loyalty';
 import React from 'react';
 import ReactDOM from 'react-dom';
 import Image from 'next/image';
@@ -86,7 +87,7 @@ export default function HomePage({ content, locations, whatsapp }: Props) {
                             </div>
                         </div>
                         <div className="hero-actions ignition-reveal ignition-reveal-2">
-                            <CmsButton link={hero.primaryButton} whatsapp={whatsapp} className="btn btn-primary" />
+                            <LoyaltyLogin />
                             <CmsButton link={hero.secondaryButton} whatsapp={whatsapp} className="btn btn-secondary" />
                         </div>
                     </div>
