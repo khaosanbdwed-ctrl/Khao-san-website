@@ -33,7 +33,7 @@ const csp = [
   `img-src 'self' data: blob: https: ${supabaseOrigin}`.trim(),
   `media-src 'self' blob: https: ${supabaseOrigin}`.trim(),
   "font-src 'self' data:",
-  `connect-src 'self' ${supabaseOrigin} https://*.supabase.co`.trim(),
+  `connect-src 'self' https://loyalty.khaosan.bd/api/member-status ${supabaseOrigin} https://*.supabase.co`.trim(),
   "worker-src 'self'",
   "frame-src 'self'",
   "frame-ancestors 'self'",

@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect } from 'react';
+import { AccountLink, guestUrl } from './loyalty';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -252,6 +253,17 @@ export default function Header({ content, whatsapp }: { content: HeaderContent; 
                 }
                 .mobile-nav-overlay > .btn { margin-top: 12px !important; }
             }
+            .header-right .account{background:#183e78;color:#fff8ec;border-color:#183e78}
+            .header-container .header-right{gap:12px}
+            .header-container .btn,.hero-actions .btn,.header-center a{white-space:nowrap}
+            @media(min-width:1025px){.header-container.scrolled,.header-container.top{grid-template-columns:auto 1fr auto;column-gap:16px}.header-container .header-center{gap:clamp(16px,2.1vw,36px)}}
+            @media(min-width:1025px) and (max-width:1180px){.header-container .nav-link{font-size:12px;letter-spacing:.13em}.header-container .header-center{gap:16px}.header-container .header-right .btn{padding-inline:16px}}
+            @media(max-width:1024px){.header-container .header-right .btn{padding:12px 13px;font-size:11px}.header-container .header-right{gap:6px}.header-right .desktop-only.btn{display:flex!important}.mobile-nav-overlay{gap:clamp(6px,3vh,30px)!important}}
+            @media(max-width:374px){.header-container .header-right .btn{padding-inline:8px;font-size:10px}.header-container .header-right{gap:2px}}
+            @media(max-width:700px){.hero-actions .btn{min-width:min(240px, 85vw)}}
+            @media(min-width:701px) and (max-width:850px){.hero-actions .btn{padding-inline:20px}}
+            @media(max-width:350px){.header-container.scrolled,.header-container.top{padding-inline:10px}.header-container .header-right .btn{letter-spacing:.04em}}
+            .header-right .account:hover{background:#102f60;color:white}
         `}} />
 
         <header className={`header-container ${scrolled ? 'scrolled' : 'top'}${inHero && !menuOpen ? ' in-hero' : ''}`} style={barStyle}>
@@ -283,10 +295,12 @@ export default function Header({ content, whatsapp }: { content: HeaderContent; 
                 {links.map((l, i) => (
                     <Link key={`${l.href}-${i}`} href={l.href} className="nav-link desktop-only">{l.label}</Link>
                 ))}
+                <a href={guestUrl} className="nav-link desktop-only">Loyalty</a>
             </nav>
 
             {/* Right Column - CTA & Mobile Hamburger */}
             <div className="header-right">
+                <AccountLink />
                 {content.button.visible && <CmsButton link={content.button.link} whatsapp={whatsapp} className="btn btn-primary desktop-only" />}
                 
                 {/* Mobile Hamburger */}
@@ -366,6 +380,7 @@ export default function Header({ content, whatsapp }: { content: HeaderContent; 
                 {links.map((l, i) => (
                     <Link key={`${l.href}-${i}`} href={l.href} style={mobileLinkStyle} onClick={closeMenu}>{l.label}</Link>
                 ))}
+                <a href={guestUrl} style={mobileLinkStyle} onClick={closeMenu}>Loyalty</a>
                 {content.button.visible && <CmsButton link={content.button.link} whatsapp={whatsapp} onClick={closeMenu} className="btn btn-primary" style={{marginTop: '24px'}} />}
             </nav>
         </header>
